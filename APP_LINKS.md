@@ -1,6 +1,8 @@
 # Entrada HTTPS do Habiita
 
-Endereço configurado: **https://habiita.com.br/open/**.
+Endereço em uso no QR Code e nos botões (`openPageUrl`): **https://lucasmneves.github.io/habita-lp/open/**.
+
+Endereço reservado aos App/Universal Links (`appLinkUrl`): **https://habiita.com.br/open/**. Em 2026-12-20 o domínio não existia no DNS; enquanto isso, o link abre a página `/open/` no navegador, que encaminha para a loja. Quando o domínio estiver no ar, trocar `openPageUrl` por ele.
 
 O mesmo endereço é usado no QR Code do desktop e nos botões móveis. Com App/Universal Links verificados, o sistema pode entregar a URL diretamente ao app instalado. Quando a navegação continua no navegador, `/open/` identifica a plataforma e abre a URL da loja configurada após 1,8 s. Isso não é uma consulta da lista de apps instalados. Preferências do usuário, navegador e origem do toque podem manter o link no navegador mesmo com o app instalado; por isso o fallback também oferece “Já tenho o app”.
 
@@ -20,13 +22,13 @@ O mesmo endereço é usado no QR Code do desktop e nos botões móveis. Com App/
 | Campo/etapa | Estado |
 | --- | --- |
 | Domínio | `habiita.com.br`, fornecido pelo usuário. DNS e hospedagem ainda não configurados nesta tarefa. |
-| `iosStoreUrl` | Aguardando URL pública real na App Store. |
-| `androidStoreUrl` | Aguardando URL pública real no Google Play. |
+| `iosStoreUrl` | `https://apps.apple.com/app/id6822100681`, publicado (conferido em 2026-12-20). Sem país na URL, para a Apple abrir a loja do visitante. |
+| `androidStoreUrl` | Aguardando: em 2026-12-20 a página de `com.lucasmneves.habita` no Google Play respondia 404. |
 | `appleTeamId` | Aguardando Apple Developer Team ID de 10 caracteres. Verificar o prefixo real do App ID se a conta usar prefixo legado. |
 | `androidCertificateFingerprints` | Aguardando SHA-256 do certificado que assina a versão distribuída. Com Play App Signing, usar o certificado de **assinatura do app**, não apenas o certificado de upload. |
 | Publicação e build do app | O build nativo do app ainda não foi executado. |
 
-O bundle/package confirmado é `com.lucasmneves.habita`. O `ascAppId` encontrado em `eas.json` é `6822100681`; isso não comprova publicação na loja. Não foi convertido em link de download sem confirmação.
+O bundle/package confirmado é `com.lucasmneves.habita`. O ID na App Store é `6822100681`.
 
 ## Arquivos de associação
 
@@ -44,7 +46,7 @@ O gerador escreve:
 
 Esses arquivos precisam responder diretamente com HTTP 200 no **domínio raiz**, em `https://habiita.com.br/.well-known/...`, sem autenticação ou redirecionamentos. Verificar JSON e `Content-Type: application/json` na hospedagem real, especialmente para AASA, que não tem extensão. Um `_headers` em um repositório GitHub Pages não configura cabeçalhos: se a resposta real não cumprir os requisitos, configurar o servidor/proxy do domínio para servir o arquivo corretamente antes de declarar a integração pronta.
 
-Para ativar o domínio próprio, configure o DNS, adicione `public/CNAME` com `habiita.com.br`, altere o workflow para `VITE_BASE_PATH=/` e atualize canonical, OG, robots e sitemap. Depois configure o domínio em Settings → Pages e verifique HTTPS. O endereço `habiita.com.br/open/` usado pelo QR Code só funcionará após essa etapa.
+Para ativar o domínio próprio, configure o DNS, adicione `public/CNAME` com `habiita.com.br`, altere o workflow para `VITE_BASE_PATH=/` e atualize canonical, OG, robots e sitemap. Depois configure o domínio em Settings → Pages e verifique HTTPS. O endereço `habiita.com.br/open/` só funcionará após essa etapa.
 
 ## Alterações no app
 

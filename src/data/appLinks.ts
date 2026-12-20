@@ -9,7 +9,8 @@ function httpsUrl(value: string): string {
 }
 
 export const appLinks = {
-  appUrl: httpsUrl(config.appLinkUrl),
+  // Página /open/ publicada hoje. config.appLinkUrl é o domínio dos App/Universal Links, ainda sem DNS.
+  appUrl: httpsUrl(config.openPageUrl),
   iosStoreUrl: httpsUrl(config.iosStoreUrl),
   androidStoreUrl: httpsUrl(config.androidStoreUrl),
   scheme: 'habita://',
