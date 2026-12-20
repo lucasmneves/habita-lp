@@ -9,7 +9,7 @@ npm ci
 npm run dev
 ```
 
-Abra o endereço impresso pelo Vite. A configuração padrão serve o site na raiz `/`, como no domínio habiita.com.br.
+Abra o endereço impresso pelo Vite. A configuração padrão serve o site na raiz `/`, como no domínio habiita.app.
 
 ```powershell
 npm run lint
@@ -22,7 +22,7 @@ npm run preview
 
 ## Configuração de destinos
 
-O QR Code e os botões móveis usam `https://habiita.com.br/open/`. As URLs das lojas e os identificadores de assinatura ficam em `app-links.config.json`. Enquanto as lojas não tiverem URLs confirmadas, a página de fallback informa a indisponibilidade e mantém um botão manual `habita://` para quem já tem o app. Não há tentativa de inferir instalação por timeout.
+O QR Code e os botões móveis usam `https://habiita.app/open/`. As URLs das lojas e os identificadores de assinatura ficam em `app-links.config.json`. Enquanto as lojas não tiverem URLs confirmadas, a página de fallback informa a indisponibilidade e mantém um botão manual `habita://` para quem já tem o app. Não há tentativa de inferir instalação por timeout.
 
 A página `/open/` é uma entrada HTML independente; em iOS/Android, com a URL da loja cadastrada, redireciona em 1,8 s para a loja correspondente. O sistema operacional entrega o link diretamente ao app quando o domínio está verificado e o usuário não optou pela navegação web. No computador, mostra os destinos disponíveis. [Configuração e ativação completas](APP_LINKS.md).
 
@@ -46,10 +46,10 @@ As falas aparecem por quatro segundos após tocar no Hab, com anúncio acessíve
 
 Há menu móvel com `aria-expanded`, fechamento por Escape, foco visível, link de salto, landmarks, botões semânticos, progresso acessível e diálogo nativo com contenção de foco/fechamento por Escape.
 
-## Publicar no GitHub Pages
+## Publicação
 
-O repositório público é `lucasmneves/habita-lp`. O GitHub Actions em `.github/workflows/deploy.yml` valida e publica após push em `main`; pull requests apenas validam. A URL inicial é `https://lucasmneves.github.io/habita-lp/`, com `VITE_BASE_PATH=/habita-lp/`.
+Produção: `https://habiita.app/`, no Cloudflare Pages (build `npm run build`, saída `dist`, Node 24, base `/`).
 
-O domínio `habiita.com.br` ainda precisa de DNS. Quando estiver pronto, configure o CNAME, mude `VITE_BASE_PATH` para `/` e atualize canonical, OG, robots e sitemap. O QR Code já aponta para `https://habiita.com.br/open/`, que depende dessa configuração e dos dados de associação descritos em `APP_LINKS.md`.
+O repositório público é `lucasmneves/habita-lp`. O GitHub Actions em `.github/workflows/deploy.yml` valida pull requests e, após push em `main`, também publica a cópia do GitHub Pages em `https://lucasmneves.github.io/habita-lp/`, com `VITE_BASE_PATH=/habita-lp/`.
 
 A prévia local usa `/` por padrão. A integração nativa foi adicionada ao app em `E:/Claude/Habita`; ela depende dos identificadores de assinatura e de um novo build nativo.
